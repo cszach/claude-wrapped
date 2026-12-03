@@ -1,0 +1,36 @@
+{
+ "dailyActivity": [
+  {
+   "date": "2025-01-05",
+   "messageCount": 40,
+   "sessionCount": 2,
+   "toolCallCount": 10
+  },
+  {
+   "date": "2025-01-06",
+   "messageCount": 10,
+   "sessionCount": 1,
+   "toolCallCount": 5
+  },
+  {
+   "date": "2025-03-10",
+   "messageCount": 99,
+   "sessionCount": 9,
+   "toolCallCount": 99
+  },
+  {
+   "date": "2024-12-31",
+   "messageCount": 50,
+   "sessionCount": 1,
+   "toolCallCount": 1
+  }
+ ],
+ "dailyModelTokens": [
+  {
+   "date": "2025-01-05",
+   "tokensByModel": {
+    "claude-sonnet-4-5-20250929": 1000
+   }
+  }
+ ]
+}

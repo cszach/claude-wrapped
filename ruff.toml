@@ -1,0 +1,40 @@
+line-length = 79
+
+[format]
+quote-style = "double"
+docstring-code-format = true
+docstring-code-line-length = 60
+
+[lint]
+select = [
+    # PEP 8 and PEP 257
+
+    "D",
+    "E",
+    "F",
+    "I",
+    "N",
+    "W",
+
+    # Types
+
+    "ANN",
+    "TC",
+
+    # Import statements
+
+    "TID252",
+
+    # Comments
+
+    "TD002",
+]
+
+[lint.flake8-tidy-imports]
+ban-relative-imports = "parents"
+
+[lint.pycodestyle]
+max-doc-length = 72
+
+[lint.pydocstyle]
+convention = "pep257"
