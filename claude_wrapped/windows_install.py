@@ -23,7 +23,8 @@ set "APP=%~dp0..\\share\\claude-wrapped"
 if "%~1"=="--uninstall" goto uninstall
 set "PYTHON={python}"
 if not exist "%PYTHON%" set "PYTHON=python"
-"%PYTHON%" "%APP%\\launch.py" %* & exit /b
+"%PYTHON%" "%APP%\\launch.py" %*
+exit /b %ERRORLEVEL%
 :uninstall
 set "CACHE=%XDG_CACHE_HOME%"
 if not defined CACHE set "CACHE=%USERPROFILE%\\.cache"

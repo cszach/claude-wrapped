@@ -3,13 +3,25 @@
 from __future__ import annotations
 
 import unittest
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import ClassVar
+from unittest import mock
 
 from claude_wrapped import data, stats
 
 FIXTURES = Path(__file__).parent / "fixtures"
+
+
+class FixedDatetime(datetime):
+    """Times in one time zone, no matter where the tests run."""
+
+    @classmethod
+    def fromtimestamp(cls, epoch_sec: float) -> datetime:
+        """Return a moment as the time in that zone."""
+        zone = timezone(timedelta(hours=-4))
+
+        return datetime.fromtimestamp(epoch_sec, zone).replace(tzinfo=None)
 
 
 class LoadTest(unittest.TestCase):
@@ -21,7 +33,9 @@ class LoadTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         """Load the data once for all tests."""
-        cls.raw = data.load(2025, FIXTURES, use_cache=False)
+        with mock.patch.object(data, "datetime", FixedDatetime):
+            cls.raw = data.load(2025, FIXTURES, use_cache=False)
+
         cls.stats = stats.compute(cls.raw, date(2026, 1, 15))
 
     def test_prompts_take_richest_source_per_day(self) -> None:
