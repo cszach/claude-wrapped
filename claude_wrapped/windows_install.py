@@ -14,8 +14,8 @@ sys.exit(main())
 """
 
 # Finding the app from where the command is, with %~dp0, works for any
-# user name. The command deletes itself on a line that also ends it,
-# because the file is gone when Windows looks for the next line.
+# user name. Windows would look for the next line of a script that has
+# deleted itself, so a goto to nowhere ends the script first.
 COMMAND = """\
 @echo off
 setlocal
@@ -31,8 +31,8 @@ if not defined CACHE set "CACHE=%USERPROFILE%\\.cache"
 set "CACHE=%CACHE%\\claude-wrapped"
 if exist "%CACHE%" rmdir /s /q "%CACHE%"
 if exist "%APP%" rmdir /s /q "%APP%"
-echo claude-wrapped: removed. 1>&2
-del "%~f0" & exit /b 0
+>&2 echo claude-wrapped: removed.
+(goto) 2>nul & del "%~f0" & cmd /c exit 0
 """
 
 
