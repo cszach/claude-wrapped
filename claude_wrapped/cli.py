@@ -95,6 +95,14 @@ def to_json(year_stats: stats.Stats) -> str:
     return json.dumps(values, indent=2, default=str, ensure_ascii=False)
 
 
+def get_default_year() -> int:
+    """Return the year to wrap if nobody says which."""
+    today = date.today()
+
+    # A year that has just begun has nothing to look back on yet.
+    return today.year - 1 if today.month == 1 else today.year
+
+
 def parse_year(text: str) -> int:
     """Return a year from the command line.
 
@@ -121,8 +129,8 @@ def make_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--year",
         type=parse_year,
-        default=date.today().year,
-        help="year to wrap (default: this year)",
+        default=get_default_year(),
+        help="year to wrap (default: this year, or last year in January)",
     )
     parser.add_argument(
         "--claude-dir",

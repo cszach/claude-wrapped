@@ -6,6 +6,7 @@ import contextlib
 import io
 import sys
 import unittest
+from datetime import date
 from unittest import mock
 
 from claude_wrapped import cli
@@ -29,6 +30,22 @@ class OptionsTest(unittest.TestCase):
 
         # Earlier options are forgotten.
         self.assertEqual(parser.parse_args([]).exclude, [])
+
+    def test_default_year(self) -> None:
+        """Look back at last year all through January."""
+        for today, year in (
+            (date(2026, 12, 31), 2026),
+            (date(2027, 1, 1), 2026),
+            (date(2027, 1, 31), 2026),
+            (date(2027, 2, 1), 2027),
+        ):
+            with (
+                self.subTest(today=today),
+                mock.patch.object(cli, "date") as fake_date,
+            ):
+                fake_date.today.return_value = today
+                options = cli.make_parser().parse_args([])
+                self.assertEqual(options.year, year)
 
     def test_years(self) -> None:
         """Take only years that could be one."""
